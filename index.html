@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Love Journey for Ritu ❤️</title>
+  <style>
+    :root{
+      --accent:#ff004c;
+      --shadow:rgba(255,0,76,.5);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      padding:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:#fff;
+      text-align:center;
+      overflow:hidden;
+      background:#000;
+      background-position:center;
+      background-size:cover;
+      background-repeat:no-repeat;
+      transition:background-image .8s ease-in-out, filter .6s ease-in-out;
+    }
+
+    /* overlay for readability */
+    .overlay{
+      position:fixed; inset:0;
+      background:linear-gradient( to bottom, rgba(0,0,0,.45), rgba(0,0,0,.55) 30%, rgba(0,0,0,.55) 70%, rgba(0,0,0,.45));
+      pointer-events:none;
+      mix-blend-mode:normal;
+    }
+
+    h1{
+      margin:.25rem 1rem 0;
+      font-size: clamp(1.9rem, 6vw, 3.4rem);
+      line-height:1.15;
+      text-shadow:0 6px 25px rgba(0,0,0,.55), 0 0 6px rgba(0,0,0,.45);
+      animation:fadeIn .9s ease-out both;
+    }
+    p{
+      margin:.6rem 1.25rem 0;
+      font-size: clamp(1rem, 3.8vw, 1.25rem);
+      line-height:1.55;
+      max-width:min(800px, 92vw);
+      text-wrap:balance;
+      animation:fadeInUp 1s ease-out both .05s;
+    }
+
+    .btn{
+      margin-top:1.1rem;
+      padding:.9rem 1.35rem;
+      font-size:clamp(1rem, 3.6vw, 1.1rem);
+      border:none; border-radius:999px;
+      background:var(--accent);
+      color:#fff;
+      cursor:pointer;
+      box-shadow:0 10px 24px var(--shadow);
+      transition:transform .15s ease, filter .15s ease, background .3s ease;
+      will-change:transform;
+      user-select:none;
+    }
+    .btn:hover{ transform:translateY(-2px); filter:brightness(1.05); }
+    .btn:active{ transform:translateY(0); }
+
+    .step{ display:none; flex-direction:column; align-items:center; gap:.4rem; padding:calc(14vh - 80px) 1rem 6vh; }
+    .active{ display:flex; }
+
+    .heart{ font-size: clamp(3rem, 18vw, 6rem); animation:beat 1s infinite; }
+    @keyframes beat{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.22)} }
+
+    /* Balloons floating up on Step 5 */
+    .balloon{
+      position:fixed; bottom:-140px; font-size:52px; filter:drop-shadow(0 10px 10px rgba(0,0,0,.35));
+      animation:float 8.5s linear infinite;
+      pointer-events:none;
+    }
+    @keyframes float{
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity:1; }
+      100%{ transform: translateY(-125vh) translateX(-10vw) rotate(-10deg); opacity:0; }
+    }
+
+    /* Fireworks particles */
+    .firework{
+      position:fixed; width:10px; height:10px; border-radius:50%;
+      background:gold; animation:explode 1s ease-out forwards; pointer-events:none;
+    }
+    @keyframes explode{ from{transform:scale(1);opacity:1} to{transform:scale(5);opacity:0} }
+
+    /* RITU name burst */
+    .name-burst{
+      position:fixed; left:50%; top:50%;
+      transform:translate(-50%,-50%) scale(.6);
+      font-weight:800; letter-spacing:.08em;
+      font-size:clamp(2.2rem, 15vw, 6rem);
+      text-shadow:
+        0 12px 30px rgba(0,0,0,.6),
+        0 0 18px rgba(255,255,255,.25);
+      color:#e55497;
+      opacity:0;
+      animation:namePop 900ms ease-out forwards;
+      will-change:transform,opacity,filter;
+      filter: drop-shadow(0 18px 30px rgba(41, 173, 234, 0.45));
+      pointer-events:none;
+      white-space:nowrap;
+    }
+    @keyframes namePop{
+      0%{opacity:0; transform:translate(-50%,-45%) scale(.6);}
+      45%{opacity:1; transform:translate(-50%,-50%) scale(1.08);}
+      100%{opacity:0; transform:translate(-50%,-55%) scale(.9);}
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap:10px;
+      width:90%;
+      margin-top:15px;
+      animation:fadeIn .8s ease both;
+    }
+    .gallery img{
+      width:80%;
+      height: clamp(150px, 45vw, 300px);
+      object-fit:cover;
+      border-radius:15px;
+      box-shadow:0 6px 22px rgba(0,0,0,.35);
+      transition:transform .25s ease;
+    }
+    .gallery img:hover{ transform:scale(1.02); }
+
+    /* splash footer tip */
+    .tip{opacity:.85; font-size:.95rem; margin-top:.5rem}
+
+    /* Animations */
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes fadeInUp{ from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)} }
+
+    /* small helper for safe area on phones */
+    .safe{ padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+    /* subtle glass card on splash */
+    .glass{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:22px;
+      padding:1.2rem 1.1rem;
+      box-shadow:0 20px 40px rgba(0,0,0,.35);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Music button (shown if autoplay blocked) */
+    #music-btn{
+      position:fixed; right:14px; bottom:14px;
+      z-index:9;
+      display:none;
+      padding:.6rem 1rem;
+      font-size:.95rem;
+      background:#111a; color:#fff; border:1px solid #fff3; border-radius:999px;
+      box-shadow:0 10px 24px rgba(0,0,0,.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <!-- STEP 0 — Splash / Start -->
+  <section id="step0" class="step active safe">
+    <div class="glass">
+      <h1>💖 Welcome to Our Love Journey 💖</h1>
+      <p>Ritu, har page par ek nayi muskurahat… ek nayi yaad. Ready? 😊</p>
+      <button class="btn" onclick="startJourney()">Start Journey ➝</button>
+      <div class="tip">If music doesn’t start automatically, tap anywhere or use the music button.</div>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section id="step1" class="step safe">
+    <h1>💕 To My Love, My World — Ritu 🥰</h1>
+    <p>💖 Tum meri zindagi ki sabse khoobsurat wajah ho 💖</p>
+    <button class="btn" onclick="nextStep(2)">Next ➝</button>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="step2" class="step safe">
+    <h1>📸 Meri Khoobsurat Ritu 📸</h1>
+    <p>Teri muskaan mere liye duniya ka sabse bada tohfa hai, Ritu ❤️</p>
+    <img src="https://ik.imagekit.io/44px6ldie/RS23.jpg?updatedAt=1756970962355" alt="Ritu Photo" style="width:min(92vw,420px);height:auto;border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.4)">
+    <button class="btn" onclick="nextStep(3)">Next ➝</button>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="step3" class="step safe">
+    <h1>✨ Shayari For You ✨</h1>
+    <p>“Tere bina zindagi se, koi shikwa toh nahi…  
+       Tere bina zindagi bhi lekin, zindagi toh nahi…” 💕</p>
+    <button class="btn" onclick="nextStep(4)">Next ➝</button>
+  </section>
+
+  <!-- STEP 4 -->
+  <section id="step4" class="step safe">
+    <h1>🌙 Tum Meri Duniya Ho 🌙</h1>
+    <p>Har subah tumse shuru ho, har raat tum par khatam…  
+       Tum meri dua, aur meri dua ka jawaab ho. 💖</p>
+    <button class="btn" onclick="nextStep(5)">Next ➝</button>
+  </section>
+
+  <!-- STEP 5 -->
+  <section id="step5" class="step safe">
+    <h1>🎈 Forever Together 🎈</h1>
+    <p>Main hamesha tumhara saath nibhaunga 💍</p>
+    <!-- balloons -->
+    <div class="balloon" style="left:10%; animation-delay:0s;">🎈❤️</div>
+    <div class="balloon" style="left:30%; animation-delay:1.4s;">🎈❤️</div>
+    <div class="balloon" style="left:50%; animation-delay:2.8s;">🎈❤️</div>
+    <div class="balloon" style="left:70%; animation-delay:4.2s;">🎈❤️</div>
+    <div class="balloon" style="left:85%; animation-delay:.7s;">🎈❤️</div>
+    <button class="btn" onclick="nextStep(6)">Next ➝</button>
+  </section>
+
+  <!-- STEP 6 -->
+  <section id="step6" class="step safe">
+    <h1>❤️ Meri Jaan, Ritu ❤️</h1>
+    <div class="heart">❤️</div>
+    <p>From yours sweet hubby, Suraj 😘</p>
+    <button class="btn" onclick="nextStep(7)">Final Surprise ➝</button>
+  </section>
+
+  <!-- STEP 7 -->
+  <section id="step7" class="step safe">
+    <h1>🎆 I Love You, My Forever Ritu 🎆</h1>
+    <p>💖 You are mine forever, Ritu. Let’s celebrate our endless love 🥂</p>
+    <button class="btn" onclick="nextStep(8)">See Our Memories ➝</button>
+  </section>
+
+  <!-- STEP 8 — Gallery -->
+  <section id="step8" class="step safe">
+    <h1>📸 Our Beautiful Memories 📸</h1>
+    <p>Har tasveer ek kahani hai… aur har kahani mein sirf tum ho ❤️</p>
+    <div class="gallery">
+      <img src="https://ik.imagekit.io/44px6ldie/RS21.jpg?updatedAt=1756971163549" alt="Memory 1">
+      <img src="https://ik.imagekit.io/44px6ldie/RS24.jpg?updatedAt=1756971225619" alt="Memory 2">
+      <img src="https://ik.imagekit.io/44px6ldie/RS26.jpg?updatedAt=1756971324809" alt="Memory 3">
+      <img src="https://ik.imagekit.io/44px6ldie/RS13.jpg?updatedAt=1756971398914" alt="Memory 4">
+    </div>
+    <button class="btn" onclick="nextStep(1)">Restart Journey ⟳</button>
+  </section>
+
+  <!-- MUSIC -->
+  <audio id="bg-music" preload="auto" autoplay loop>
+    <!-- You can replace this with any MP3 URL you prefer -->
+    <source src="https://pagalsong.in/uploads/systemuploads/mp3/Love%20Aaj%20Kal/Shaudebazi%20-%20Love%20Aaj%20Kal%20128%20Kbps.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-btn" class="btn" onclick="playMusic()">Play Music 🎵</button>
+
+  <script>
+    // Romantic backgrounds (different for every step)
+    // (Unsplash royalty-free romantic sceneries)
+    const bgs = {
+      0: "url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop')",
+      1: "url('https://images.unsplash.com/photo-1482192505345-5655af888cc4?q=80&w=1600&auto=format&fit=crop')",
+      2: "url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop')",
+      3: "url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1600&auto=format&fit=crop')",
+      4: "url('https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=1600&auto=format&fit=crop')",
+      5: "url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1600&auto=format&fit=crop')",
+      6: "url('https://images.unsplash.com/photo-1473187983305-f615310e7daa?q=80&w=1600&auto=format&fit=crop')",
+      7: "url('https://images.unsplash.com/photo-1496302662116-35cc4f36df92?q=80&w=1600&auto=format&fit=crop')",
+      8: "url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600&auto=format&fit=crop')"
+    };
+
+    // Set initial background
+    document.body.style.backgroundImage = bgs[0];
+
+    // Music autoplay helper
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    function playMusic(){
+      audio.play().then(()=>{ musicBtn.style.display='none'; })
+                  .catch(()=>{ /* ignore */ });
+    }
+    // Try play on load; if blocked, show button
+    document.addEventListener('DOMContentLoaded', ()=>{
+      audio.play().then(()=> {
+        musicBtn.style.display='none';
+      }).catch(()=>{
+        musicBtn.style.display='inline-flex';
+      });
+      // Also allow first tap anywhere to start
+      document.body.addEventListener('click', ()=>{
+        playMusic();
+      }, { once:true });
+    });
+
+    // Utility: show only one step
+    function showStep(id){
+      document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+      document.getElementById('step'+id).classList.add('active');
+      // change background
+      document.body.style.backgroundImage = bgs[id] || bgs[1];
+    }
+
+    // Name burst “RITU” on every transition
+    function nameBurst(){
+      const el = document.createElement('div');
+      el.className = 'name-burst';
+      el.textContent = 'RITU';
+      document.body.appendChild(el);
+      setTimeout(()=> el.remove(), 950);
+    }
+
+    // Fireworks on Step 7 entry
+    function triggerFireworks(){
+      const burst = (x,y)=>{
+        for(let i=0;i<12;i++){
+          const f = document.createElement('div');
+          f.className = 'firework';
+          f.style.left = x + 'px';
+          f.style.top  = y + 'px';
+          f.style.background = `hsl(${Math.random()*360},100%,60%)`;
+          document.body.appendChild(f);
+          setTimeout(()=> f.remove(), 1000);
+        }
+      };
+      // 3 bursts
+      burst(innerWidth*0.5, innerHeight*0.5);
+      setTimeout(()=>burst(innerWidth*0.25, innerHeight*0.6), 200);
+      setTimeout(()=>burst(innerWidth*0.75, innerHeight*0.45), 380);
+    }
+
+    // Start + Next handlers
+    function startJourney(){
+      showStep(1);
+      nameBurst();
+    }
+    function nextStep(n){
+      showStep(n);
+      nameBurst();
+      if(n===7){ triggerFireworks(); }
+    }
+  </script>
+</body>
+</html>
